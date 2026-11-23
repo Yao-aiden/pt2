@@ -8,7 +8,7 @@ class ProductModel {
         $this->db = $database->getConnection();
     }
 
-// READ all records
+    // READ all records
     public function readAll() {
         $sql = "SELECT * FROM tbl_products_a215501 ORDER BY fld_product_num ASC";
         $stmt = $this->db->prepare($sql);
@@ -16,7 +16,8 @@ class ProductModel {
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $rows;
     }
-// CREATE a new record
+
+    // CREATE a new record
     public function create($data) {
         $sql = "INSERT INTO tbl_products_a215501
                 (fld_product_num, fld_product_name, fld_product_price,
@@ -51,7 +52,8 @@ class ProductModel {
 
         return $result;
     }
-// READ a single record by ID
+
+    // READ a single record by ID
     public function readById($id) {
         $sql = "SELECT * FROM tbl_products_a215501 WHERE fld_product_num = :product_num";
         $stmt = $this->db->prepare($sql);
@@ -60,7 +62,8 @@ class ProductModel {
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row;
     }
-// UPDATE a record
+
+    // UPDATE a record
     public function update($data) {
         $sql = "UPDATE tbl_products_a215501
         SET fld_product_num = :new_product_num,
@@ -99,7 +102,8 @@ class ProductModel {
 
         return $result;
     }
-// DELETE a record
+
+    // DELETE a record
     public function delete($id) {
         $sql = "DELETE FROM tbl_products_a215501 WHERE fld_product_num = :product_num";
         $stmt = $this->db->prepare($sql);
@@ -108,3 +112,5 @@ class ProductModel {
         return $result;
     }
 }
+
+?>

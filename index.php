@@ -29,11 +29,18 @@ else {
 }
 
 if (file_exists($controllerFile)) {
+    if ($controllerName === 'orderdetailcontroller') {
+        session_start();
+    }
     require_once $controllerFile;
     $controller = new $controllerName();
 
     if (in_array($method, ['index', 'save', 'edit', 'update', 'delete', 'invoice'], true) && is_callable([$controller, $method])) {
         try {
+            if (in_array($method, ['save', 'update'], true) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+                http_response_code(405);
+                exit('Submit this form using POST.');
+            }
             call_user_func_array([$controller, $method], $params);
         } catch (ArgumentCountError $exception) {
             http_response_code(404);

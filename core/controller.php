@@ -31,18 +31,6 @@ class Controller {
         return $data;
     }
 
-    protected function nonNegativeNumber($value) {
-        if (!is_numeric($value) || !is_finite((float) $value) || (float) $value < 0) {
-            throw new InvalidArgumentException('Price must be a non-negative number.');
-        }
-    }
-
-    protected function wholeNumber($value, $minimum) {
-        if (filter_var($value, FILTER_VALIDATE_INT) === false || (int) $value < $minimum) {
-            throw new InvalidArgumentException('Enter a valid whole-number quantity.');
-        }
-    }
-
     protected function dateValue($value) {
         $date = DateTime::createFromFormat('!Y-m-d', $value);
         if (!$date || $date->format('Y-m-d') !== $value) {

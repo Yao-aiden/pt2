@@ -13,15 +13,14 @@ class OrderDetailController extends Controller {
 
     public function index($orderNum = null) {
         if ($orderNum === null || $orderNum === '') {
-            http_response_code(404);
-            exit('Order or detail not found.');
+            exit;
         }
 
         $order = $this->orderModel->readById($orderNum);
         if (!$order) {
-            http_response_code(404);
-            exit('Order or detail not found.');
+            exit;
         }
+        $_SESSION['current_order_num'] = $orderNum;
         $this->view("orderdetails", [
             "order"    => $order,
             "details"  => $this->detailModel->readByOrder($orderNum),
@@ -30,19 +29,18 @@ class OrderDetailController extends Controller {
     }
 
     public function save() {
+        if (session_status() === PHP_SESSION_NONE) session_start();
 
-        $data = $this->postData(['order_num', 'product_num', 'quantity']);
-        $this->wholeNumber($data['quantity'], 1);
+        $data = $_POST;
         $this->detailModel->create($data);
 
-        header('Location: ' . BASE_URL . 'orderdetailcontroller/index/' . rawurlencode($data['order_num']));
+        $this->index($_SESSION['current_order_num']);
     }
 
     public function edit($id) {
         $detail = $this->detailModel->readById($id);
         if (!$detail) {
-            http_response_code(404);
-            exit('Order or detail not found.');
+            exit;
         }
 
         $this->view("orderdetails", [
@@ -54,25 +52,25 @@ class OrderDetailController extends Controller {
     }
 
     public function update() {
+        if (session_status() === PHP_SESSION_NONE) session_start();
 
-        $data = $this->postData(['detail_num', 'product_num', 'quantity']);
-        $this->wholeNumber($data['quantity'], 1);
-        $detail = $this->detailModel->readById($data['detail_num'] ?? '');
-        if (!$detail) { http_response_code(404); exit('Order detail not found'); }
+        $data = $_POST;
         $this->detailModel->update($data);
 
-        header('Location: ' . BASE_URL . 'orderdetailcontroller/index/' . rawurlencode($detail['fld_order_num']));
+        $this->index($_SESSION['current_order_num']);
     }
 
     public function delete($id) {
+        if (session_status() === PHP_SESSION_NONE) session_start();
 
         $detail = $this->detailModel->readById($id);
         if (!$detail) {
-            http_response_code(404);
-            exit('Order or detail not found.');
+            exit;
         }
         $this->detailModel->delete($id);
 
-        header('Location: ' . BASE_URL . 'orderdetailcontroller/index/' . rawurlencode($detail['fld_order_num']));
+        $this->index($_SESSION['current_order_num']);
     }
 }
+
+?>

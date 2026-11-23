@@ -21,7 +21,7 @@ ob_start();
         </div>
         <hr>
 
-        <form action="<?= BASE_URL ?>ordercontroller/<?= isset($aorder) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>ordercontroller/<?= isset($aorder) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-4">
                     <label for="order_date" class="form-label">Order Date <span class="text-danger" aria-hidden="true">*</span></label>
@@ -96,3 +96,4 @@ ob_start();
 <?php
 $content = ob_get_clean();
 require_once 'layout.php';
+?>

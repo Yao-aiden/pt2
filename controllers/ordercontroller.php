@@ -20,11 +20,10 @@ class OrderController extends Controller {
     }
 
     public function save() {
-        $data = $this->postData(['order_date', 'staff_num', 'customer_num']);
-        $this->dateValue($data['order_date']);
+        $data = $_POST;
         $orderNum = $this->orderModel->create($data);
 
-        header('Location: ' . BASE_URL . 'ordercontroller/index');
+        $this->index();
     }
 
     public function edit($id) {
@@ -43,12 +42,10 @@ class OrderController extends Controller {
     }
 
     public function update() {
-        $data = $this->postData(['order_date', 'staff_num', 'customer_num']);
-        $this->dateValue($data['order_date']);
-        if (empty($data['order_num'])) { throw new InvalidArgumentException('Order number is required.'); }
+        $data = $_POST;
         $this->orderModel->update($data);
 
-        header('Location: ' . BASE_URL . 'ordercontroller/index');
+        $this->index();
     }
 
     public function delete($id) {
@@ -59,8 +56,9 @@ class OrderController extends Controller {
         }
 
         $this->orderModel->delete($id);
-        header('Location: ' . BASE_URL . 'ordercontroller/index');
+        $this->index();
     }
+
     public function invoice($id) {
         $order = $this->orderModel->readById($id);
         if (!$order) { http_response_code(404); exit('Order not found'); }
@@ -71,3 +69,5 @@ class OrderController extends Controller {
         ]);
     }
 }
+
+?>

@@ -16,7 +16,7 @@ ob_start();
             <div class="col">
                 <h5 class="mb-0">
                     <i class="bi bi-pencil-square text-primary me-2"></i>
-                    Product Form
+                    <?php echo isset($aproduct) ? 'Edit Product' : 'Product Form'; ?>
                 </h5>
                 <small class="text-muted">Fill in the details of a product</small>
             </div>
@@ -27,7 +27,7 @@ ob_start();
 
         <hr>
 
-        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
@@ -45,7 +45,13 @@ ob_start();
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_brand" id="brand" class="form-select" required>
                         <option value="">Select Brand</option>
-                        <option value="Uiflow" <?= (($aproduct['fld_product_brand'] ?? '') === 'Uiflow') ? 'selected' : '' ?>>Uiflow</option>
+                        <?php
+                        $options = ['Uiflow'];
+                        $selected = $aproduct['fld_product_brand'] ?? '';
+                        ?>
+                        <?php foreach ($options as $option): ?>
+                            <option value="<?= htmlspecialchars($option) ?>" <?= $selected === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
@@ -53,14 +59,13 @@ ob_start();
                     <label for="product_condition" class="form-label">Type <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_condition" id="product_condition" class="form-select" required>
                         <option value="">Select  Type</option>
-                        <option value="Landing Page UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'Landing Page UI Kits') ? 'selected' : '' ?>>Landing Page UI Kits</option>
-                        <option value="Dashboard UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'Dashboard UI Kits') ? 'selected' : '' ?>>Dashboard UI Kits</option>
-                        <option value="E-commerce UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'E-commerce UI Kits') ? 'selected' : '' ?>>E-commerce UI Kits</option>
-                        <option value="SaaS UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'SaaS UI Kits') ? 'selected' : '' ?>>SaaS UI Kits</option>
-                        <option value="Portfolio UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'Portfolio UI Kits') ? 'selected' : '' ?>>Portfolio UI Kits</option>
-                        <option value="Blog & Content UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'Blog & Content UI Kits') ? 'selected' : '' ?>>Blog & Content UI Kits</option>
-                        <option value="Authentication UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'Authentication UI Kits') ? 'selected' : '' ?>>Authentication UI Kits</option>
-                        <option value="General UI Kits" <?= (($aproduct['fld_product_condition'] ?? '') === 'General UI Kits') ? 'selected' : '' ?>>General UI Kits</option>
+                        <?php
+                        $options = ['Landing Page UI Kits', 'Dashboard UI Kits', 'E-commerce UI Kits', 'SaaS UI Kits', 'Portfolio UI Kits', 'Blog & Content UI Kits', 'Authentication UI Kits', 'General UI Kits'];
+                        $selected = $aproduct['fld_product_condition'] ?? '';
+                        ?>
+                        <?php foreach ($options as $option): ?>
+                            <option value="<?= htmlspecialchars($option) ?>" <?= $selected === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
@@ -68,12 +73,13 @@ ob_start();
                     <label for="year" class="form-label">Design Style <span class="text-danger" aria-hidden="true">*</span></label>
                     <select name="product_year" id="year" class="form-select" required>
                         <option value="">Select Design Style</option>
-                        <option value="Minimalist" <?= (($aproduct['fld_product_year'] ?? '') === 'Minimalist') ? 'selected' : '' ?>>Minimalist</option>
-                        <option value="Modern" <?= (($aproduct['fld_product_year'] ?? '') === 'Modern') ? 'selected' : '' ?>>Modern</option>
-                        <option value="Glassmorphism" <?= (($aproduct['fld_product_year'] ?? '') === 'Glassmorphism') ? 'selected' : '' ?>>Glassmorphism</option>
-                        <option value="Corporate" <?= (($aproduct['fld_product_year'] ?? '') === 'Corporate') ? 'selected' : '' ?>>Corporate</option>
-                        <option value="Bento Grid" <?= (($aproduct['fld_product_year'] ?? '') === 'Bento Grid') ? 'selected' : '' ?>>Bento Grid</option>
-                        <option value="Creative" <?= (($aproduct['fld_product_year'] ?? '') === 'Creative') ? 'selected' : '' ?>>Creative</option>
+                        <?php
+                        $options = ['Minimalist', 'Modern', 'Glassmorphism', 'Corporate', 'Bento Grid', 'Creative'];
+                        $selected = $aproduct['fld_product_year'] ?? '';
+                        ?>
+                        <?php foreach ($options as $option): ?>
+                            <option value="<?= htmlspecialchars($option) ?>" <?= $selected === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
 
@@ -149,7 +155,7 @@ ob_start();
                     <a href="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>" target="_blank" class="btn btn-sm btn-info text-white">
                         <i class="bi bi-image"></i>
                     </a>
-                    <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
+                    <a href="<?= BASE_URL ?>productcontroller/delete/<?= rawurlencode($product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                         <i class="bi bi-trash"></i>
                     </a>
                 </td>

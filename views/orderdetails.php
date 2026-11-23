@@ -23,7 +23,7 @@ ob_start();
     <div class="card-body">
         <h5 class="mb-3"><i class="bi bi-cart-plus text-primary me-2"></i><?= isset($adetail) ? 'Edit Product' : 'Add Product' ?></h5>
         <hr>
-        <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <input type="hidden" name="order_num" value="<?= htmlspecialchars($order['fld_order_num']) ?>">
             <div class="row g-3">
                 <div class="col-md-8">
@@ -92,3 +92,4 @@ ob_start();
 <?php
 $content = ob_get_clean();
 require_once 'layout.php';
+?>

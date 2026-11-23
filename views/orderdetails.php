@@ -69,9 +69,9 @@ ob_start();
                             <?php $lineTotal = (float) ($detail['fld_product_price'] ?? 0) * (int) $detail['fld_order_detail_quantity']; $grandTotal += $lineTotal; ?>
                             <tr>
                                 <td><?= htmlspecialchars($detail['fld_product_name'] ?? $detail['fld_product_num']) ?></td>
-                                <td>RM<?= number_format((float) ($detail['fld_product_price'] ?? 0), 2) ?></td>
+                                <td>$<?= number_format((float) ($detail['fld_product_price'] ?? 0), 2) ?></td>
                                 <td><?= htmlspecialchars($detail['fld_order_detail_quantity']) ?></td>
-                                <td>RM<?= number_format($lineTotal, 2) ?></td>
+                                <td>$<?= number_format($lineTotal, 2) ?></td>
                                 <td>
                                     <a href="<?= BASE_URL ?>orderdetailcontroller/edit/<?= rawurlencode($detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
                                     <a href="<?= BASE_URL ?>orderdetailcontroller/delete/<?= rawurlencode($detail['fld_order_detail_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Remove this product from the order?');"><i class="bi bi-trash"></i></a>
@@ -82,7 +82,7 @@ ob_start();
                         <tr><td colspan="5" class="text-center">No products added to this order</td></tr>
                     <?php endif; ?>
                 </tbody>
-                <tfoot><tr><th colspan="3" class="text-end">Grand Total</th><th>RM<?= number_format($grandTotal, 2) ?></th><th></th></tr></tfoot>
+                <tfoot><tr><th colspan="3" class="text-end">Grand Total</th><th>$<?= number_format($grandTotal, 2) ?></th><th></th></tr></tfoot>
             </table>
         </div>
         <a href="<?= BASE_URL ?>ordercontroller/index" class="btn btn-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Orders</a>

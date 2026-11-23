@@ -60,13 +60,13 @@ ob_start();
                     <tr>
                         <td><?= $index + 1 ?></td>
                         <td><?= htmlspecialchars($detail['fld_product_name']) ?></td>
-                        <td>RM<?= number_format((float) $detail['fld_product_price'], 2) ?></td>
+                        <td>$<?= number_format((float) $detail['fld_product_price'], 2) ?></td>
                         <td><?= (int) $detail['fld_order_detail_quantity'] ?></td>
-                        <td class="text-end">RM<?= number_format($amount, 2) ?></td>
+                        <td class="text-end">$<?= number_format($amount, 2) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-                <tfoot><tr><th colspan="4" class="text-end">Grand Total</th><th class="text-end">RM<?= number_format($grandTotal, 2) ?></th></tr></tfoot>
+                <tfoot><tr><th colspan="4" class="text-end">Grand Total</th><th class="text-end">$<?= number_format($grandTotal, 2) ?></th></tr></tfoot>
             </table>
         </div>
         <a href="<?= BASE_URL ?>orderdetailcontroller/index/<?= htmlspecialchars($order['fld_order_num']) ?>" class="btn btn-secondary d-print-none"><i class="bi bi-arrow-left me-1"></i>Back to Details</a>

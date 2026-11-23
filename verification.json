@@ -1,0 +1,79 @@
+{
+  "landing_links": [
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-1/index.html",
+      "status": 200,
+      "title": "My Personal Pages"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/biodata.html",
+      "status": 200,
+      "title": "Biodata"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/login.html",
+      "status": 200,
+      "title": "Login Form"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/search.html",
+      "status": 200,
+      "title": "Searching Form"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-3/biodata.html",
+      "status": 200,
+      "title": "Biodata"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-3/content.html",
+      "status": 200,
+      "title": "Cascading Style Sheets"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-4/cv.html",
+      "status": 200,
+      "title": "ZHAOGUANXIAO Digital CV"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/biodata.php",
+      "status": 200,
+      "title": "Biodata"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/edit_bio.php",
+      "status": 200,
+      "title": "Biodata"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/lecturers_list.php",
+      "status": 200,
+      "title": "List of Lecturers"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-6/biodata.php",
+      "status": 200,
+      "title": "Biodata"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-6/index.php",
+      "status": 200,
+      "title": "My Guestbook"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/pt1/home.php",
+      "status": 200,
+      "title": "My App"
+    },
+    {
+      "url": "http://lrgs.ftsm.ukm.my/users/a215501/pt2/",
+      "status": 200,
+      "title": "TTTM2113 Web Development \u2014 Uiflow PT2"
+    }
+  ],
+  "php_syntax_files": 25,
+  "local_full_crud": "PASS",
+  "server_full_crud": "PASS",
+  "product_edit_prefill": "PASS",
+  "browser_visual_check": "unavailable"
+}

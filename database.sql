@@ -3,7 +3,7 @@
 CREATE TABLE `tbl_products_a215501` (
   `fld_product_num` varchar(255) NOT NULL,
   `fld_product_name` varchar(255) NOT NULL,
-  `fld_product_price` decimal(10,2) NOT NULL,
+  `fld_product_price` float NOT NULL,
   `fld_product_brand` varchar(255) NOT NULL,
   `fld_product_condition` varchar(255) NOT NULL,
   `fld_product_year` varchar(255) NOT NULL,
@@ -39,21 +39,17 @@ CREATE TABLE `tbl_orders_a215501` (
   `fld_order_date` date DEFAULT NULL,
   `fld_staff_num` varchar(255) DEFAULT NULL,
   `fld_customer_num` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`fld_order_num`),
-  FOREIGN KEY (`fld_staff_num`) REFERENCES `tbl_staffs_a215501` (`fld_staff_num`) ON UPDATE CASCADE,
-  FOREIGN KEY (`fld_customer_num`) REFERENCES `tbl_customers_a215501` (`fld_customer_num`) ON UPDATE CASCADE
+  PRIMARY KEY (`fld_order_num`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 
 CREATE TABLE `tbl_orders_details_a215501` (
   `fld_order_detail_num` int NOT NULL AUTO_INCREMENT,
-  `fld_order_num` int NOT NULL,
+  `fld_order_num` varchar(255) NOT NULL,
   `fld_product_num` varchar(255) NOT NULL,
   `fld_order_detail_quantity` int DEFAULT NULL,
-  PRIMARY KEY (`fld_order_detail_num`),
-  FOREIGN KEY (`fld_order_num`) REFERENCES `tbl_orders_a215501` (`fld_order_num`) ON UPDATE CASCADE,
-  FOREIGN KEY (`fld_product_num`) REFERENCES `tbl_products_a215501` (`fld_product_num`) ON UPDATE CASCADE
+  PRIMARY KEY (`fld_order_detail_num`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 

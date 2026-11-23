@@ -1,6 +1,8 @@
 <?php
 
-class CustomerController extends Controller {
+require_once __DIR__ . '/../core/formcontroller.php';
+
+class CustomerController extends FormController {
     private $model;
 
     public function __construct() {

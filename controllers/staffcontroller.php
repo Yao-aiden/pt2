@@ -1,6 +1,8 @@
 <?php
 
-class StaffController extends Controller {
+require_once __DIR__ . '/../core/formcontroller.php';
+
+class StaffController extends FormController {
     private $model;
 
     public function __construct() {

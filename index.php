@@ -1,32 +1,5 @@
 <?php
-
-if (isset($_GET['url'])) {
-    $route = $_GET['url'];
-    if (!is_string($route)) {
-        http_response_code(404);
-        exit('Controller not found!');
-    }
-    [$entry, $action] = array_pad(explode('/', rtrim($route, '/'), 3), 2, 'index');
-    if ($entry !== '') {
-        if (!in_array($entry, ['productcontroller', 'customercontroller', 'staffcontroller', 'ordercontroller', 'orderdetailcontroller'], true)) {
-            http_response_code(404);
-            exit('Controller not found!');
-        }
-        if (!in_array($action, ['index', 'save', 'edit', 'update', 'delete', 'invoice'], true)) {
-            http_response_code(404);
-            exit('Method not found!');
-        }
-        if (in_array($action, ['save', 'update'], true) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            exit('Submit this form using POST.');
-        }
-        if ($entry === 'orderdetailcontroller') {
-            session_start();
-        }
-    }
-}
-
-try {
+session_start();
 
 require_once 'core/controller.php';
 require_once 'core/database.php';
@@ -65,16 +38,5 @@ if (file_exists($controllerFile)) {
 } else {
     http_response_code(404);
     echo "Controller not found!";
-}
-
-} catch (ArgumentCountError $exception) {
-    http_response_code(404);
-    echo 'Missing route parameter.';
-} catch (InvalidArgumentException $exception) {
-    http_response_code(400);
-    echo htmlspecialchars($exception->getMessage());
-} catch (PDOException $exception) {
-    http_response_code(409);
-    echo 'Unable to save this change. Check for duplicate IDs, missing references, or records used by an order.';
 }
 ?>

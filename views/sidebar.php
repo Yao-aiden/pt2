@@ -49,7 +49,7 @@
           <div class="dropdown">
             <a href="#" class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle" data-bs-toggle="dropdown">                       
  
-              <div class="rounded-circle bg-secondary text-center d-inline-block align-middle" >
+              <div class="rounded-circle bg-secondary text-center d-inline-block align-middle" style="width: 50px; height: 50px; line-height: 50px;">
                 <i class="bi bi-person-fill text-white fs-4"></i>
               </div>
                            

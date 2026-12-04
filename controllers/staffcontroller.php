@@ -1,54 +1,53 @@
 <?php
 
-require_once __DIR__ . '/../core/formcontroller.php';
-
-class StaffController extends FormController {
+class StaffController extends Controller {
     private $model;
 
     public function __construct() {
-        $this->model = $this->model('staffmodel');
+        $this->model = $this->model("staffmodel");
     }
 
     public function index() {
-        $this->view('staffs', ['staffs' => $this->model->readAll()]);
+        $records = $this->model->readAll();
+        $this->view("staffs", ["staffs" => $records]);
     }
 
     public function save() {
-        $this->model->create($this->formData());
-        header('Location: ' . BASE_URL . 'staffcontroller/index');
+        $data = $_POST;
+        $this->model->create($data);
+
+        $this->index();
     }
 
     public function edit($id) {
-        $record = $this->model->readById($id);
-        if (!$record) {
-            http_response_code(404);
-            exit('Record not found.');
+        $astaff = $this->model->readById($id);
+
+        if (!$astaff) {
+            exit;
         }
-        $this->view('staffs', [
-            'astaff' => $record,
-            'staffs' => $this->model->readAll()
+
+        $this->view("staffs", [
+            "astaff" => $astaff,
+            "staffs" => $this->model->readAll()
         ]);
     }
 
     public function update() {
-        $data = $this->formData();
-        if (empty($data['original_staff_num'])) {
-            throw new InvalidArgumentException('The original ID is required.');
-        }
-        $this->model->update($data);
-        header('Location: ' . BASE_URL . 'staffcontroller/index');
+      $data = $_POST;
+      $this->model->update($data);
+
+      $this->index();
     }
 
     public function delete($id) {
-        $this->model->delete($id);
-        header('Location: ' . BASE_URL . 'staffcontroller/index');
-    }
+      $astaff = $this->model->readById($id);
+      if (!$astaff) {
+          exit;
+      }
 
-    private function formData() {
-        $data = $this->postData(['staff_num', 'staff_name', 'staff_phone', 'staff_email']);
-        if (!filter_var($data['staff_email'], FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException('Enter a valid email address.');
-        }
-        return $data;
+      $this->model->delete($id);
+      $this->index();
     }
 }
+
+?>

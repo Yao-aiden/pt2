@@ -1,79 +1,40 @@
 {
-  "landing_links": [
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-1/index.html",
-      "status": 200,
-      "title": "My Personal Pages"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/biodata.html",
-      "status": 200,
-      "title": "Biodata"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/login.html",
-      "status": 200,
-      "title": "Login Form"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-2/search.html",
-      "status": 200,
-      "title": "Searching Form"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-3/biodata.html",
-      "status": 200,
-      "title": "Biodata"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-3/content.html",
-      "status": 200,
-      "title": "Cascading Style Sheets"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-4/cv.html",
-      "status": 200,
-      "title": "ZHAOGUANXIAO Digital CV"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/biodata.php",
-      "status": 200,
-      "title": "Biodata"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/edit_bio.php",
-      "status": 200,
-      "title": "Biodata"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-5/lecturers_list.php",
-      "status": 200,
-      "title": "List of Lecturers"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-6/biodata.php",
-      "status": 200,
-      "title": "Biodata"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/lab-6/index.php",
-      "status": 200,
-      "title": "My Guestbook"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/pt1/home.php",
-      "status": 200,
-      "title": "My App"
-    },
-    {
-      "url": "http://lrgs.ftsm.ukm.my/users/a215501/pt2/",
-      "status": 200,
-      "title": "TTTM2113 Web Development \u2014 Uiflow PT2"
-    }
+  "date": "2026-12-04",
+  "source_url": "http://lrgs.ftsm.ukm.my/project/pt2.html",
+  "passed_checks": [
+    "GET ",
+    "GET productcontroller/index",
+    "GET customercontroller/index",
+    "GET staffcontroller/index",
+    "GET ordercontroller/index",
+    "GET orderdetailcontroller/index/10",
+    "GET ordercontroller/invoice/10",
+    "20 product images",
+    "customer create/read/update",
+    "staff create/read/update",
+    "product create/read/update",
+    "order create/read/update",
+    "invoice information and total",
+    "detail create/read/update/delete and correct order redisplay",
+    "Disposable audit records removed"
   ],
-  "php_syntax_files": 25,
-  "local_full_crud": "PASS",
-  "server_full_crud": "PASS",
-  "product_edit_prefill": "PASS",
-  "browser_visual_check": "unavailable"
+  "issues": [],
+  "visual_check": "browser unavailable",
+  "index_policy": "User-approved session_start() before the unchanged teacher entry code",
+  "teacher_source_checks": [
+    "index.php contains only user-approved session_start() in addition to teacher source",
+    "core/controller.php unchanged",
+    "core/identifier.php unchanged",
+    "core/database.php only account configuration changed",
+    "ProductController provided methods unchanged",
+    "ProductModel unchanged except matric and permitted Design Style string binding",
+    "OrderModel unchanged except matric",
+    "OrderController provided methods unchanged; required invoice method added",
+    "OrderDetailModel unchanged except matric",
+    "OrderDetailController unchanged",
+    "orderdetails.php unchanged",
+    "orders.php only required invoice link changed",
+    ".htaccess matches current teacher example with matric replacement"
+  ],
+  "php_syntax_files": 25
 }

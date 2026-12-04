@@ -17,8 +17,6 @@ class Database {
             }
             $this->connection = new PDO("mysql:host=$host;dbname=$database", $username, $password === false ? '' : $password);
             $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $this->connection->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
-            $this->connection->exec("SET NAMES utf8mb4");
         } catch (PDOException $e) {
             // Handle connection errors gracefully
             echo "Database connection failed: " . $e->getMessage();

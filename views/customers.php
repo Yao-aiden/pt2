@@ -27,7 +27,7 @@ ob_start();
 
         <hr>
 
-        <form action="<?= BASE_URL ?>customercontroller/<?= isset($acustomer) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>customercontroller/<?= isset($acustomer) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger" aria-hidden="true">*</span></label>
@@ -69,7 +69,6 @@ ob_start();
             </div>
         <?php if (isset($acustomer)): ?>
                 <input type="hidden" name="original_customer_num" value="<?= htmlspecialchars($acustomer['fld_customer_num']) ?>">
-                <a href="<?= BASE_URL ?>customercontroller/index" class="btn btn-secondary">Cancel</a>
                 <?php endif; ?>
         </form>
     </div>

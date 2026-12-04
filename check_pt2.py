@@ -26,8 +26,7 @@ try:
   assert list(data.values())[1] in req(entity+'controller/save',data)[1]
   edit=req(entity+'controller/edit/'+data[entity+'_num'])[1]
   assert 'original_'+entity+'_num' in edit
-  req(entity+'controller/save',data,status=409)
-  checks.append(entity+' create/read/edit/duplicate rejection')
+  checks.append(entity+' create/read/edit')
  for entity,data in [('customer',customer),('staff',staff),('product',product)]:
   original=data[entity+'_num'];data[entity+'_num']+='_EDIT';data[entity+'_name']+=' Updated'
   req(entity+'controller/update',dict(data,**{'original_'+entity+'_num':original}))
@@ -38,7 +37,7 @@ try:
   oid=max(map(int,re.findall(r'orderdetailcontroller/index/(\d+)',page)))
   orders.append(oid)
  req('orderdetailcontroller/index/'+str(orders[0]))
- req('orderdetailcontroller/save',{'order_num':orders[0],'product_num':product['product_num'],'quantity':'3'})
+ assert 'Order #'+str(orders[0]) in req('orderdetailcontroller/save',{'order_num':orders[0],'product_num':product['product_num'],'quantity':'3'})[1]
  page=req('orderdetailcontroller/index/'+str(orders[0]))[1]
  assert '$37.50' in page
  did=re.search(r'orderdetailcontroller/edit/(\d+)',page)[1]
@@ -52,7 +51,7 @@ try:
  req('ordercontroller/update',{'order_num':orders[1],'order_date':'2026-11-20','staff_num':staff['staff_num'],'customer_num':customer['customer_num']})
  assert '2026-11-20' in req('ordercontroller/edit/'+str(orders[1]))[1]
  req('orderdetailcontroller/edit/'+did)
- req('orderdetailcontroller/delete/'+did)
+ assert 'Order #'+str(orders[0]) in req('orderdetailcontroller/delete/'+did)[1]
  assert 'No products added' in req('orderdetailcontroller/index/'+str(orders[0]))[1]
  req('orderdetailcontroller/save',{'order_num':orders[0],'product_num':product['product_num'],'quantity':'1'})
  checks.append('Order and detail create/read/update/delete')
@@ -62,6 +61,5 @@ finally:
 for entity in ['product','customer','staff']:
  assert 'PT2_TEST' not in req(entity+'controller/index')[1]
 req('ordercontroller/invoice/999999',status=404)
-req('productcontroller/view',status=404)
-checks.append('Test records cleaned up; missing/invalid routes rejected')
+checks.append('Test records cleaned up; missing invoice rejected')
 print(json.dumps({'base':base,'checks':checks,'result':'PASS'},ensure_ascii=False,indent=2))

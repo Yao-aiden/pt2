@@ -27,7 +27,7 @@ ob_start();
 
         <hr>
 
-        <form action="<?= BASE_URL ?>staffcontroller/<?= isset($astaff) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>staffcontroller/<?= isset($astaff) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="staff_num" class="form-label">Staff ID <span class="text-danger" aria-hidden="true">*</span></label>
@@ -62,7 +62,6 @@ ob_start();
             </div>
         <?php if (isset($astaff)): ?>
                 <input type="hidden" name="original_staff_num" value="<?= htmlspecialchars($astaff['fld_staff_num']) ?>">
-                <a href="<?= BASE_URL ?>staffcontroller/index" class="btn btn-secondary">Cancel</a>
                 <?php endif; ?>
         </form>
     </div>
